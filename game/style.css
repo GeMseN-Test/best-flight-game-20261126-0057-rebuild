@@ -1,0 +1,86 @@
+/* style.css — KESTREL-09 HUD, cockpit, menu. Mint phosphor on dark glass,
+   the same palette as the canyon at golden hour. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1a2642;
+  font-family: "Segoe UI", system-ui, sans-serif; color: #f4f1de; }
+#game { position: fixed; inset: 0; }
+#game canvas { display: block; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  font-family: "Consolas", "SF Mono", monospace; }
+#hud-top { position: absolute; top: 12px; left: 0; right: 0; display: flex;
+  justify-content: center; gap: 14px; }
+.hud-chip { background: rgba(10, 16, 28, 0.72); border: 1px solid rgba(56, 242, 175, 0.55);
+  color: #38f2af; padding: 6px 14px; font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+#hud-left { position: absolute; left: 16px; top: 84px; text-align: left; }
+#hud-right { position: absolute; right: 16px; top: 84px; text-align: right; }
+.hud-label { font-size: 12px; letter-spacing: 2px; color: #38f2af; opacity: 0.85; margin-top: 12px; }
+.hud-big { font-size: 38px; font-weight: bold; color: #f4f1de;
+  text-shadow: 0 0 12px rgba(56, 242, 175, 0.6); }
+.hud-mid { font-size: 20px; font-weight: bold; color: #f4f1de; }
+#hud-attitude { position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%);
+  width: 148px; height: 148px; border: 2px solid rgba(56, 242, 175, 0.6);
+  border-radius: 50%; background: rgba(10, 16, 28, 0.55); overflow: hidden; }
+#hud-bars { position: absolute; left: 16px; bottom: 16px; width: 240px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.bar-row span { width: 44px; font-size: 12px; letter-spacing: 1px; color: #38f2af; }
+.bar { flex: 1; height: 12px; background: rgba(10, 16, 28, 0.7);
+  border: 1px solid rgba(56, 242, 175, 0.5); }
+.bar-fill { height: 100%; width: 100%; background: #38f2af; }
+.bar-fill.amber { background: #ff9f1c; }
+.bar-fill.alert { background: #ff4040; animation: blink 0.5s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+#hud-mission { position: absolute; right: 16px; bottom: 16px; text-align: right; max-width: 460px; }
+#mission-name { font-size: 22px; font-weight: bold; color: #ff9f1c; letter-spacing: 1px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+#mission-obj { font-size: 15px; color: #f4f1de; margin-top: 4px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+#hud-warn { position: absolute; left: 50%; top: 64px; transform: translateX(-50%);
+  background: rgba(120, 10, 10, 0.85); border: 1px solid #ff4040; color: #fff;
+  font-size: 20px; font-weight: bold; padding: 8px 18px; letter-spacing: 1px;
+  animation: blink 0.7s steps(2) infinite; }
+#flash { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%);
+  text-align: center; opacity: 0; pointer-events: none; width: 1100px; max-width: 92vw; }
+#flash.show { animation: flashfade 2.6s ease-out forwards; }
+#flash.show-static { opacity: 1; }
+@keyframes flashfade { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.flash-big { font-size: 36px; font-weight: bold; color: #38f2af; letter-spacing: 2px;
+  white-space: nowrap; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9); }
+.flash-sub { font-size: 18px; color: #f4f1de; margin-top: 6px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+
+/* Cockpit view: the dashboard gauges replace the attitude ball, and the
+   mission line moves up so it never sits on the dashboard. */
+body.cockpit-view #hud-attitude { display: none; }
+body.cockpit-view #hud-mission { bottom: 178px; }
+
+/* ---------- Cockpit ---------- */
+#cockpit { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+.canopy-frame { position: absolute; background: rgba(12, 18, 32, 0.95); }
+.canopy-frame.top { top: 0; left: 0; right: 0; height: 46px; }
+.canopy-frame.left { top: 0; bottom: 0; left: 0; width: 46px; }
+.canopy-frame.right { top: 0; bottom: 0; right: 0; width: 46px; }
+#dashboard { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  background: rgba(10, 16, 28, 0.94); border: 2px solid rgba(56, 242, 175, 0.5);
+  border-bottom: none; border-radius: 14px 14px 0 0; padding: 6px 10px 0; }
+
+/* ---------- Menu / pause / crash ---------- */
+#menu, #pause, #crash { position: fixed; inset: 0; z-index: 10; display: flex;
+  align-items: center; justify-content: center; background: rgba(10, 16, 28, 0.45); }
+.panel { background: rgba(10, 16, 28, 0.88); border: 1px solid rgba(56, 242, 175, 0.6);
+  border-radius: 12px; padding: 28px 36px; max-width: 620px; text-align: center;
+  box-shadow: 0 8px 60px rgba(0, 0, 0, 0.6); }
+.panel.small { max-width: 460px; }
+.panel h1 { margin: 0; font-size: 54px; letter-spacing: 6px; color: #ffb703; }
+.panel h2 { margin: 0 0 10px; font-size: 40px; letter-spacing: 4px; color: #ff4040; }
+.tagline { color: #38f2af; font-size: 17px; margin: 8px 0 0; letter-spacing: 1px; }
+.brief { color: #f4f1de; font-size: 16px; line-height: 1.55; margin: 16px 0; }
+.controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; text-align: left;
+  font-size: 14px; margin: 18px auto 6px; max-width: 480px; }
+.controls b { color: #ffb703; }
+.panel button { margin-top: 20px; background: #ffb703; color: #1a2642; border: none;
+  font-size: 20px; font-weight: bold; letter-spacing: 2px; padding: 14px 34px;
+  border-radius: 8px; cursor: pointer; }
+.panel button:hover { background: #ffcf4d; }
+.fine { font-size: 13px; color: #9fb3c8; margin: 14px 0 0; }

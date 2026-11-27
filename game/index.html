@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KESTREL-09 — thermal canyon sortie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+
+<!-- HUD: heading tape on top, speed left, altitude right, attitude centre,
+     resource bars at the bottom. Everything a pilot reads, lit in mint. -->
+<div id="hud" style="display:none">
+  <div id="hud-top">
+    <div id="hud-hdg" class="hud-chip">N 000°</div>
+    <div id="hud-score" class="hud-chip">SCORE 0</div>
+  </div>
+  <div id="hud-left">
+    <div class="hud-label">SPEED</div>
+    <div id="hud-speed" class="hud-big">0 KT</div>
+    <div class="hud-label">VERTICAL</div>
+    <div id="hud-vs" class="hud-mid">+0.0 M/S</div>
+    <div class="hud-label">THROTTLE</div>
+    <div id="hud-thr" class="hud-mid">THR 0%</div>
+  </div>
+  <div id="hud-right">
+    <div class="hud-label">ALTITUDE</div>
+    <div id="hud-alt" class="hud-big">0 M</div>
+    <div class="hud-label">FUEL</div>
+    <div id="hud-fuel" class="hud-mid">FUEL 100%</div>
+    <div class="hud-label">GEAR</div>
+    <div id="hud-gear" class="hud-mid">GEAR UP</div>
+  </div>
+  <div id="hud-attitude"><canvas id="attitude" width="148" height="148"></canvas></div>
+  <div id="hud-bars">
+    <div class="bar-row"><span>FUEL</span><div class="bar"><div id="bar-fuel" class="bar-fill"></div></div></div>
+    <div class="bar-row"><span>TEMP</span><div class="bar"><div id="bar-temp" class="bar-fill amber"></div></div></div>
+    <div class="bar-row"><span>THR</span><div class="bar"><div id="bar-thr" class="bar-fill"></div></div></div>
+    <div class="bar-row"><span>HULL</span><div class="bar"><div id="bar-hull" class="bar-fill"></div></div></div>
+  </div>
+  <div id="hud-mission">
+    <div id="mission-name">CANYON GATE RUN</div>
+    <div id="mission-obj"></div>
+  </div>
+  <div id="hud-warn" style="display:none"></div>
+  <div id="flash"><div class="flash-big"></div><div class="flash-sub"></div></div>
+</div>
+
+<!-- Cockpit view: lit dashboard gauges + canopy frame. -->
+<div id="cockpit" style="display:none">
+  <div class="canopy-frame top"></div>
+  <div class="canopy-frame left"></div>
+  <div class="canopy-frame right"></div>
+  <div id="dashboard"><canvas id="gauges" width="640" height="150"></canvas></div>
+</div>
+
+<!-- Menu -->
+<div id="menu">
+  <div class="panel">
+    <h1>KESTREL&#8209;09</h1>
+    <p class="tagline">Thermal canyon sortie — 3 missions, 18 rings, 5 strips, 1 tank</p>
+    <p class="brief">Fly the twin-boom Kestrel through a golden-hour canyon. Thread the glowing
+      gates, drop supplies on the miners' camp, scan the relay tower, then put her down
+      on a mesa strip before the tank runs dry. Cut the throttle inside a golden thermal
+      column and she climbs for free — and the engine cools.</p>
+    <div class="controls">
+      <div><b>W / S</b> throttle</div><div><b>← → / A D</b> bank &amp; turn</div>
+      <div><b>↑ ↓</b> pitch</div><div><b>Q / E</b> rudder</div>
+      <div><b>SPACE</b> drop crate</div><div><b>G</b> gear</div>
+      <div><b>C</b> camera</div><div><b>P</b> pause &nbsp; <b>R</b> restart</div>
+      <div><b>Mouse drag</b> look around</div>
+    </div>
+    <button id="btn-start">START SORTIE</button>
+    <p class="fine">A complete flight game in your browser. No install, no network — just fly.</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause" style="display:none">
+  <div class="panel small">
+    <h2>PAUSED</h2>
+    <p class="brief">The canyon waits. The fuel does not burn while you think.</p>
+    <button id="btn-resume">RESUME</button>
+  </div>
+</div>
+
+<!-- Crash -->
+<div id="crash" style="display:none">
+  <div class="panel small">
+    <h2>CRASHED</h2>
+    <p id="crash-cause" class="brief"></p>
+    <p id="crash-score" class="brief"></p>
+    <button id="btn-again">FLY AGAIN</button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/input.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/terrain.js"></script>
+<script src="src/aircraft.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
